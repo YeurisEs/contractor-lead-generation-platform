@@ -6,7 +6,29 @@ A standalone portfolio demonstration inspired by two real home-services lead-gen
 I coordinated the original business projects: defined requirements, evaluated interface iterations, specified integration and booking constraints, performed manual acceptance tests, investigated tracking issues and supervised controlled production releases. Implementation was collaborative and AI-assisted; this repository is a new demonstration prepared with AI support, not a claim of sole authorship or a copy of the production system.
 
 ## Run locally
-Open `index.html` in a browser, or serve the directory using `python -m http.server 8000` and visit `http://localhost:8000`. No credentials or external services are needed.
+
+Use Node.js 22.13 or later. No dependencies or credentials are required.
+
+```sh
+npm test
+npm start
+```
+
+Open http://127.0.0.1:3000. Try Tree care → Pruning or Gutter services → Installation, using the sample ZIP code `12345`.
+
+## Demo screenshots
+
+[Mobile questionnaire (390 px)](docs/screenshots/mobile-intake.png) · [Desktop confirmation (1440 px)](docs/screenshots/desktop-result.png)
+
+## HTTP API
+
+`POST /api/intake` accepts JSON such as:
+
+```json
+{"industry":"gutter","service":"Installation","postal":"12345","advertising":false}
+```
+
+Returns `200` with `{"accepted":true,"measurement":false}`. Measurement is a simulated result, enabled only by an explicit boolean true. Invalid JSON receives `400`, invalid fields `422`, oversized bodies `413`, and unsupported media types `415`.
 
 ## Engineering focus
 - Industry-specific questionnaire and client-side validation.
