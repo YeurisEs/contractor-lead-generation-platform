@@ -16,6 +16,10 @@ npm start
 
 Open http://127.0.0.1:3000. Try Tree care → Pruning or Gutter services → Installation, using the sample ZIP code `12345`.
 
+## Demo screenshots
+
+[Mobile questionnaire (390 px)](docs/screenshots/mobile-intake.png) · [Desktop confirmation (1440 px)](docs/screenshots/desktop-result.png)
+
 ## HTTP API
 
 `POST /api/intake` accepts JSON such as:
